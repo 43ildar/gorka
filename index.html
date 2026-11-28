@@ -1825,15 +1825,88 @@ if(document.hidden)pauseGame(true);
 toast('Ролик недоступен — можно просто начать заново','i-video');
 }
 }
+function gameLink(){
+  const id=new URLSearchParams(location.search).get('vk_app_id');
+  return id?('https://vk.com/app'+id):(location.origin+location.pathname);
+}
+
+async function makeCardBlob(){
+  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;
+  const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,0,1350);
+  bg.addColorStop(0,'#f9f2e2');bg.addColorStop(1,'#efe2c6');
+  g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+  g.setLineDash([10,9]);g.lineWidth=3;g.strokeStyle='rgba(193,74,50,.45)';
+  g.strokeRect(30,30,1020,1290);g.setLineDash([]);
+  g.textAlign='center';
+  g.fillStyle='#c14a32';g.font='700 150px "Amatic SC", sans-serif';g.fillText('Горка!',540,200);
+  g.fillStyle='#1f4d3f';g.font='700 26px Rubik, sans-serif';g.fillText('НОВОГОДНИЙ СПУСК НА САНКАХ',540,250);
+  const s=el.cvs;
+  if(s.width&&s.height){
+    const dx=64,dy=290,dw=952,dh=560;
+    const sc=Math.max(dw/s.width,dh/s.height);
+    const sw=dw/sc,sh=dh/sc;
+    const sy=Math.max(0,Math.min(s.height-sh,s.height*0.82-sh*0.8));
+    g.save();g.beginPath();g.rect(dx,dy,dw,dh);g.clip();
+    g.drawImage(s,(s.width-sw)/2,sy,sw,sh,dx,dy,dw,dh);
+    g.restore();
+    g.lineWidth=4;g.strokeStyle='rgba(74,44,30,.4)';g.strokeRect(dx,dy,dw,dh);
+  }
+  g.fillStyle='rgba(74,44,30,.6)';g.font='700 26px Rubik, sans-serif';g.fillText('С Ч Ё Т',540,920);
+  g.fillStyle='#c14a32';g.font='700 200px "Amatic SC", sans-serif';g.fillText(fmt(lastScore),540,1080);
+  const rows=[['ДИСТАНЦИЯ',fmt(lastDist)+' м'],['ЖЕТОНЫ','+'+fmt(tokensRun)],['РЕКОРД',fmt(save.best)]];
+  for(let i=0;i<3;i++){
+    const bx=64+i*324;
+    g.fillStyle='rgba(255,250,238,.85)';g.fillRect(bx,1110,304,110);
+    g.lineWidth=2.5;g.strokeStyle='rgba(74,44,30,.25)';g.strokeRect(bx,1110,304,110);
+    g.fillStyle='rgba(74,44,30,.6)';g.font='700 20px Rubik, sans-serif';g.fillText(rows[i][0],bx+152,1148);
+    g.fillStyle='#4a2c1e';g.font='700 60px "Amatic SC", sans-serif';g.fillText(rows[i][1],bx+152,1205);
+  }
+  g.fillStyle='#1f4d3f';g.font='700 42px Rubik, sans-serif';g.fillText('Сможешь проехать дальше?',540,1272);
+  g.fillStyle='#2b4a6f';g.font='500 24px Rubik, sans-serif';g.fillText(gameLink(),540,1310);
+  return await new Promise(r=>{try{c.toBlob(r,'image/png');}catch(e){r(null);}});
+}
+
+async function uploadCardToVK(blob){
+  try{
+    if(!blob||!VK.bridge||!VK.ready)return null;
+    const id=new URLSearchParams(location.search).get('vk_app_id');
+    if(!id)return null;
+    const t=await VK.bridge.send('VKWebAppGetAuthToken',{app_id:Number(id),scope:'photos'});
+    if(!t||!t.access_token)return null;
+    const s=await VK.bridge.send('VKWebAppCallAPIMethod',{method:'photos.getWallUploadServer',params:{access_token:t.access_token,v:'5.199'}});
+    const url=s&&s.response&&s.response.upload_url;
+    if(!url)return null;
+    const fd=new FormData();fd.append('photo',blob,'gorka.png');
+    const up=await fetch(url,{method:'POST',body:fd}).then(r=>r.json());
+    if(!up||!up.server)return null;
+    const sv=await VK.bridge.send('VKWebAppCallAPIMethod',{method:'photos.saveWallPhoto',params:{access_token:t.access_token,v:'5.199',server:String(up.server),photos_list:up.photos_list,hash:up.hash}});
+    const p=sv&&sv.response&&sv.response[0];
+    return p?('photo'+p.owner_id+'_'+p.id):null;
+  }catch(e){return null;}
+}
+
 async function shareResult(){
-const text='Я проехал '+fmt(lastDist)+' м и набрал '+fmt(lastScore)+' '+plural(lastScore,'очко','очка','очков')+' в «Горке!» — уютном новогоднем раннере на санках. Сможешь дальше?';
-el.btnShare.disabled=true;
-const r=await VK.share(text);
-el.btnShare.disabled=false;
-if(r==='vk')toast('Окно публикации открыто — подтверди запись','i-share');
-else if(r==='shared')toast('Спасибо, что делишься!','i-share');
-else if(r==='copied')toast('Результат скопирован — отправь друзьям','i-share');
-else toast('Поделишься позже — тоже хорошо','i-share');
+  el.btnShare.disabled=true;
+  const text='Я проехал '+fmt(lastDist)+' м и набрал '+fmt(lastScore)+' '+plural(lastScore,'очко','очка','очков')+' в «Горке!» — уютном новогоднем раннере на санках.\nСможешь проехать дальше? '+gameLink();
+  try{
+    const blob=await makeCardBlob();
+    const att=await uploadCardToVK(blob);
+    if(att){
+      await VK.bridge.send('VKWebAppShowWallPostBox',{message:text,attachments:att});
+      toast('Открытка в окне записи — нажмите «Опубликовать»','i-share');
+    }else{
+      const r=await VK.share(text);
+      if(r==='vk')toast('Запись со ссылкой открыта в VK','i-share');
+      else if(r==='shared')toast('Спасибо, что делишься!','i-share');
+      else if(r==='copied')toast('Ссылка скопирована — отправь друзьям','i-share');
+      else toast('Поделишься позже — тоже хорошо','i-share');
+    }
+  }catch(e){
+    toast('Не получилось — попробуй ещё раз','i-flake');
+  }
+  el.btnShare.disabled=false;
 }
 function renderMenu(){
 refreshDaily();
