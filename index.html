@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -2003,30 +2004,34 @@ if(ok)toast('Открытка в редакторе истории — кноп�
 else if(cancelled)toast('Публикация отменена','i-flake');
 else toast('История недоступна на этом устройстве — отправьте результат другу','i-chat');
 }
-async function friendCard(){
-if(shareBusy)return;
-const text=shareText(),link=gameLink();
-shareBusy=true;
-setBusy(el.shareFriend,'Открываем сообщения…');
-let done=false,cancelled=false;
-if(VK.bridge&&VK.ready){
-try{
-await VK.bridge.send('VKWebAppShare',{link:link,text:text});
-done=true;
-}catch(e){if(isCancel(e))cancelled=true;}
-}
-clearBusy(el.shareFriend);
-shareBusy=false;
-updateShareButtons();
-if(done){toast('Результат отправлен','i-chat');return;}
-if(cancelled){toast('Отправка отменена','i-flake');return;}
-try{
-if(shareCard.blob&&typeof File==='function'&&navigator.canShare){
-const f=new File([shareCard.blob],'gorka.png',{type:'image/png'});
-if(navigator.canShare({files:[f]})){
-await navigator.share({files:[f],text:text,title:'Горка!'});
-toast('Спасибо, что делишься!','i-share');
-return;
+async function friendCard() {
+  if (shareBusy) return;
+  const text = shareText(), link = gameLink();
+  shareBusy = true;
+  setBusy(el.shareFriend, 'Открываем сообщения…');
+
+  let done = false, cancelled = false;
+  if (VK.bridge && VK.ready) {
+    try {
+      await VK.bridge.send('VKWebAppShare', { link: link });
+      done = true;
+    } catch (e) { if (isCancel(e)) cancelled = true; }
+  }
+
+  clearBusy(el.shareFriend);
+  shareBusy = false;
+  updateShareButtons();
+
+  if (done) { toast('Результат отправлен', 'i-chat'); return; }
+  if (cancelled) { toast('Отправка отменена', 'i-flake'); return; }
+
+  try {
+    if (shareCard.blob && typeof File === 'function' && navigator.canShare) {
+      const f = new File([shareCard.blob], 'gorka.png', { type: 'image/png' });
+      if (navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], text: text, title: 'Горка!' });
+        toast('Спасибо, что делишься!', 'i-share');
+        return;
 }
 }
 if(navigator.share){
@@ -2565,3 +2570,4 @@ if(window.__gorkaFail)window.__gorkaFail('Ошибка запуска: '+(err&&e
 </script>
 </body>
 </html>
+```
