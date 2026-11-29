@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -23,20 +24,14 @@ if(!window.__gorkaOK&&!document.hidden)window.__gorkaFail(window.__gorkaErr||'И
 },3000);
 </script>
 <style>
-@font-face{
-  font-family:'Rubik';
-  src:url('fonts/Rubik.ttf') format('truetype');
-  font-weight:100 900;
-  font-style:normal;
-  font-display:swap;
-}
-@font-face{
-  font-family:'Amatic SC';
-  src:url('fonts/Amatic.ttf') format('truetype');
-  font-weight:700;
-  font-style:normal;
-  font-display:swap;
-}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/rubik@latest/cyrillic-400-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/rubik/files/rubik-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/rubik@latest/latin-400-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/rubik/files/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/rubik@latest/cyrillic-500-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/rubik/files/rubik-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/rubik@latest/latin-500-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/rubik/files/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/rubik@latest/cyrillic-700-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/rubik/files/rubik-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/rubik@latest/latin-700-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/rubik/files/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Amatic SC';font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/amatic-sc@latest/cyrillic-700-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/amatic-sc/files/amatic-sc-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Amatic SC';font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/amatic-sc@latest/latin-700-normal.woff2) format('woff2'),url(https://unpkg.com/@fontsource/amatic-sc/files/amatic-sc-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 :root{
 --cream:#f7efdd;--paper:#f3e7cf;--paper2:#eadbbd;--paper3:#e2d3b3;
 --ink:#4a2c1e;--ink-soft:#6b5138;
@@ -49,6 +44,7 @@ if(!window.__gorkaOK&&!document.hidden)window.__gorkaFail(window.__gorkaErr||'И
 --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;font-family:Rubik,system-ui,-apple-system,sans-serif;color:var(--ink);
 background:radial-gradient(120% 70% at 50% 108%,rgba(233,180,76,.16),transparent 60%),
@@ -220,6 +216,17 @@ color:#5a3a10;border:2px solid var(--gold-deep);border-radius:999px;padding:7px 
 .ostat b{font-family:'Amatic SC',Rubik,cursive;font-size:27px;line-height:1.05;color:var(--ink)}
 .ad-note{font-size:10.5px;color:rgba(74,44,30,.55);margin-top:5px}
 .challenge{font-size:11.5px;color:var(--pine);background:rgba(31,77,63,.09);border:1.5px dashed rgba(31,77,63,.3);border-radius:11px;padding:8px 10px;margin-top:10px;line-height:1.4}
+#screen-share .card{max-width:460px;text-align:center}
+#screen-share .ward-head h2{font-size:38px;text-align:left}
+#screen-share .sub{text-align:left}
+.share-frame{display:flex;align-items:center;justify-content:center;min-height:180px;max-height:46vh;
+border:2px solid rgba(74,44,30,.35);border-radius:16px;overflow:hidden;
+background:linear-gradient(180deg,#f9f2e2,#e7d8b8);box-shadow:0 4px 0 rgba(74,44,30,.25)}
+.share-frame img{display:block;max-width:100%;max-height:46vh;width:auto;height:auto}
+.share-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:30px 18px;font-size:13px;font-weight:600;color:var(--ink-soft);text-align:left;line-height:1.4}
+.share-hint{font-size:11px;color:rgba(74,44,30,.62);margin-top:10px;line-height:1.45}
+.spin{animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 #screen-wardrobe .card{max-width:460px}
 .ward-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .ward-head h2{flex:1;font-size:44px}
@@ -271,9 +278,10 @@ padding:24px;background:radial-gradient(100% 80% at 50% 110%,rgba(233,180,76,.18
 @media (max-height:660px){
 h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{margin:6px 0 10px}.panel{margin-top:9px;padding:11px 12px}
 .btn-big{padding:15px 22px;font-size:20px}.howto{margin-bottom:12px}.big-score{font-size:60px;font-size:clamp(60px,16vw,80px)}
+.share-frame,.share-frame img{max-height:38vh}
 }
 @media (prefers-reduced-motion:reduce){
-.title-sled,.ribbon,.bar i,#landscape svg{animation:none}
+.title-sled,.ribbon,.bar i,#landscape svg,.spin{animation:none}
 .card,.toast,#hint{animation-duration:.01s}
 }
 </style>
@@ -292,6 +300,9 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v6.5h14V13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4.5-4.5M12 14l4.5-4.5M5 18.5h14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5H6.5A2 2 0 0 0 4.5 7.5v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-story" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7v10M21 7v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 10.5h15V20h-15zM3.5 7h17v3.5h-17zM12 7v13M12 7c-2.8 0-4.5-1-4.5-2.4C7.5 3.2 8.6 2.5 9.7 2.5 11.3 2.5 12 4.5 12 7zm0 0c2.8 0 4.5-1 4.5-2.4 0-1.4-1.1-2.1-2.2-2.1C12.7 2.5 12 4.5 12 7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 3.5v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -436,12 +447,32 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 </div>
 <div class="stack">
 <button type="button" class="btn btn-gold" id="btnAdContinue" hidden><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Продолжить за ролик</button>
-<p class="ad-note" id="adNote" hidden>Короткий ролик — и одна дополнительная попытка в этом заезде.</p>
+<p class="ad-note" id="adNote" hidden>Добровольно: короткий ролик — и одна дополнительная попытка в этом заезде.</p>
 <button type="button" class="btn btn-big" id="btnAgain" data-autofocus><svg class="ic" aria-hidden="true"><use href="#i-retry"/></svg>Ещё раз</button>
 <button type="button" class="btn btn-paper" id="btnShare"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Поделиться результатом</button>
 <button type="button" class="btn btn-ghost" id="btnOverMenu"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>В меню</button>
 </div>
 <p class="challenge">Брось вызов друзьям: пусть попробуют проехать дальше тебя.</p>
+</div>
+</section>
+<section class="screen" id="screen-share" hidden role="dialog" aria-modal="true" aria-label="Открытка заезда">
+<div class="card">
+<div class="ward-head">
+<h2>Открытка заезда</h2>
+<button type="button" class="ibtn" id="btnShareClose" aria-label="Закрыть открытку"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+</div>
+<p class="sub" style="margin-bottom:10px">Готовая картинка с вашим счётом и ссылкой на игру.</p>
+<div class="share-frame">
+<div class="share-loading" id="shareLoading"><svg class="ic spin" aria-hidden="true"><use href="#i-flake"/></svg><span>Собираем открытку…</span></div>
+<img id="shareImg" alt="Открытка с результатом заезда" hidden>
+</div>
+<div class="stack" style="margin-top:14px">
+<button type="button" class="btn btn-big" id="btnShareSave" data-autofocus><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Сохранить картинку</span></button>
+<button type="button" class="btn btn-paper" id="btnShareSend" hidden><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Отправить друзьям…</span></button>
+<button type="button" class="btn btn-paper" id="btnShareStory" hidden><svg class="ic" aria-hidden="true"><use href="#i-story"/></svg><span>Добавить в историю VK</span></button>
+<button type="button" class="btn btn-ghost" id="btnShareCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать текст со ссылкой</button>
+</div>
+<p class="share-hint">Сохранённую открытку можно добавить в историю, на стену или отправить в чат. Если картинка открылась в новой вкладке — удерживайте палец и выберите «Сохранить изображение».</p>
 </div>
 </section>
 <section class="screen" id="screen-wardrobe" hidden role="dialog" aria-modal="true" aria-label="Гардероб">
@@ -486,20 +517,29 @@ const el={
 stage:$('#stage'),cvs:$('#game'),hudScoreVal:$('#hudScoreVal'),hudRecordVal:$('#hudRecordVal'),
 hudTokens:$('#hudTokens'),hudTokensVal:$('#hudTokensVal'),cdWrap:$('#countdown'),cdNum:$('#cdNum'),
 hint:$('#hint'),hintText:$('#hintText'),hintUse:$('#hintUse'),
-menu:$('#screen-menu'),pause:$('#screen-pause'),over:$('#screen-over'),ward:$('#screen-wardrobe'),
+menu:$('#screen-menu'),pause:$('#screen-pause'),over:$('#screen-over'),ward:$('#screen-wardrobe'),share:$('#screen-share'),
 menuRecord:$('#menuRecord'),menuWallet:$('#menuWallet'),dailyBar:$('#dailyBar'),dailyFill:$('#dailyFill'),
 dailyText:$('#dailyText'),btnDaily:$('#btnDaily'),streakLabel:$('#streakLabel'),streakDots:$('#streakDots'),
 streakNext:$('#streakNext'),btnStreak:$('#btnStreak'),overRibbon:$('#overRibbon'),overPhrase:$('#overPhrase'),
 overScore:$('#overScore'),overDist:$('#overDist'),overTokens:$('#overTokens'),overBest:$('#overBest'),
 btnAdContinue:$('#btnAdContinue'),adNote:$('#adNote'),btnShare:$('#btnShare'),wardWallet:$('#wardWallet'),
 wardScarves:$('#wardScarves'),wardSleds:$('#wardSleds'),toasts:$('#toasts'),landscape:$('#landscape'),
-btnStart:$('#btnStart'),btnAgain:$('#btnAgain'),btnResume:$('#btnResume'),steerL:$('#steerL'),steerR:$('#steerR'),btnPause:$('#btnPause')
+btnStart:$('#btnStart'),btnAgain:$('#btnAgain'),btnResume:$('#btnResume'),steerL:$('#steerL'),steerR:$('#steerR'),btnPause:$('#btnPause'),
+shareImg:$('#shareImg'),shareLoading:$('#shareLoading'),shareSave:$('#btnShareSave'),shareSend:$('#btnShareSend'),
+shareStory:$('#btnShareStory'),shareCopy:$('#btnShareCopy'),shareClose:$('#btnShareClose')
 };
 const COARSE=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window);
 /* ============================== save ============================== */
 const SAVE_KEY='gorka_save_v1';
 /* Адрес сообщества игры в VK */
 const COMMUNITY_URL='https://vk.com/gorka_game';
+function gameLink(){
+try{
+const id=new URLSearchParams(location.search).get('vk_app_id');
+if(id)return 'https://vk.com/app'+id;
+}catch(e){}
+return location.origin+location.pathname;
+}
 const CATALOG={
 scarves:[
 {id:'sc_red',name:'Красный в клетку',price:0,c1:'#c14a32',c2:'#f3e7cf',pattern:'check'},
@@ -546,6 +586,14 @@ function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catc
 function refreshDaily(){const t=todayKey();if(save.daily.date!==t){save.daily={date:t,goal:25,progress:0,claimed:false,notified:false};persist();}}
 function scarfItem(){return CATALOG.scarves.find(s=>s.id===save.equip.scarf)||CATALOG.scarves[0];}
 function sledItem(){return CATALOG.sleds.find(s=>s.id===save.equip.sled)||CATALOG.sleds[0];}
+async function copyText(text){
+try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+try{
+const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0;pointer-events:none';
+document.body.appendChild(ta);ta.focus();ta.select();
+const ok=document.execCommand('copy');ta.remove();return ok;
+}catch(e){return false;}
+}
 /* ============================== VK Bridge ============================== */
 const VK={
 bridge:window.vkBridge||null,ready:false,ads:false,
@@ -560,27 +608,12 @@ if(typeof sup==='function')this.ads=!!(await sup.call(this.bridge,'VKWebAppShowN
 }catch(e){this.ads=true;}
 try{await this.bridge.send('VKWebAppSetViewSettings',{status_bar_style:'light',action_bar_color:'#14332b',navigation_bar_color:'#14332b'});}catch(e){}
 }catch(e){this.ready=false;this.ads=false;}
-updateAdButtons();
+updateAdButtons();updateShareButtons();
 },
 async reward(){
 if(!this.bridge||!this.ads)return false;
 try{const d=await this.bridge.send('VKWebAppShowNativeAds',{ad_format:'reward',use_waterfall:true});return !!(d&&d.result);}
 catch(e){return false;}
-},
-async share(text){
-if(this.bridge&&this.ready){
-try{await this.bridge.send('VKWebAppShowWallPostBox',{message:text});return 'vk';}catch(e){return 'closed';}
-}
-if(navigator.share){
-try{await navigator.share({title:'Горка!',text:text});return 'shared';}
-catch(e){if(e&&e.name==='AbortError')return 'closed';}
-}
-try{await navigator.clipboard.writeText(text);return 'copied';}catch(e){}
-try{
-const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0;pointer-events:none';
-document.body.appendChild(ta);ta.focus();ta.select();
-const ok=document.execCommand('copy');ta.remove();return ok?'copied':'closed';
-}catch(e){return 'closed';}
 },
 tap(style){
 try{if(this.bridge&&this.ready)this.bridge.send('VKWebAppTapticImpactOccurred',{style:style}).catch(()=>{});}catch(e){}
@@ -600,6 +633,13 @@ s.onerror=next;
 document.head.appendChild(s);
 };
 next();
+}
+function isCancel(e){
+try{
+const d=e&&e.error_data?e.error_data:null;
+if(d&&(d.error_code===4||/denied|cancel/i.test(String(d.error_reason||''))))return true;
+}catch(_){}
+return !!(e&&e.name==='AbortError');
 }
 /* ============================== audio ============================== */
 /* Мелодия «В лесу родилась ёлочка» (музыка Л. Бекмана, 1905) — общественное достояние. */
@@ -730,6 +770,7 @@ go(){if(!this.ok())return;this.bell(84,this.ctx.currentTime,.32,.18,this.sfx);},
 record(){if(!this.ok())return;const t=this.ctx.currentTime;[72,76,79,84].forEach((m,i)=>this.bell(m,t+i*.09,.4,.18,this.sfx));},
 gift(){if(!this.ok())return;const t=this.ctx.currentTime;[79,84,88].forEach((m,i)=>this.bell(m,t+i*.07,.3,.16,this.sfx));},
 equip(){if(!this.ok())return;this.bell(79,this.ctx.currentTime,.22,.14,this.sfx);},
+paper(){if(!this.ok())return;const t=this.ctx.currentTime;this.noise(t,.18,.14,2600,'bandpass');this.bell(84,t+.05,.28,.12,this.sfx);},
 deny(){if(!this.ok())return;const t=this.ctx.currentTime;this.note(57,t,.12,.14,'sine',this.sfx);this.note(55,t+.13,.16,.14,'sine',this.sfx);},
 duck(){
 if(!this.music||!this.ctx||!this.musicOn)return;
@@ -811,7 +852,7 @@ let dist=0,runTime=0,speed=0,score=0,tokensRun=0;
 let playerX=0,playerV=0,lean=0;
 let curve=0,curveTarget=0,curveTimer=0;
 let shake=0,invuln=0,crashT=0,crashType='drift',crashDir=1,usedContinue=false,introT=0,newRecord=false;
-let lastScore=0,lastDist=0;
+let lastScore=0,lastDist=0,lastTokens=0;
 let obstacles=[],tokens=[],decors=[],trail=[],parts=[],floaters=[],tweens=[];
 let nextRow=1e9,nextDecor=2,nextArch=26,safeIdx=2,trailAcc=0;
 let snowFar=[],snowNear=[],twinkles=[];
@@ -1196,7 +1237,6 @@ ctx.lineWidth=Math.max(1,3.4*p0.p);
 ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();
 }
 }
-/* sled furrows: two light strips left behind the boy, gradually fading */
 const RUN=.18,FW=.042;
 for(let i=1;i<trail.length;i++){
 const a=trail[i-1],b=trail[i];
@@ -1663,6 +1703,206 @@ drawSnow();drawStreaks();
 if(grainPat){ctx.globalAlpha=.5;ctx.fillStyle=grainPat;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
 if(vignette)ctx.drawImage(vignette,0,0,W,H);
 }
+/* ============================== share postcard ============================== */
+let shareOpen=false,shareBusy=false,shareCard={blob:null,url:''};
+function shareText(){
+return 'Я проехал '+fmt(lastDist)+' м и набрал '+fmt(lastScore)+' '+plural(lastScore,'очко','очка','очков')+' в «Горке!» — уютном новогоднем раннере на санках.\nСможешь проехать дальше? '+gameLink();
+}
+async function makeCard(){
+try{
+if(document.fonts&&document.fonts.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
+}catch(e){}
+const c=document.createElement('canvas');c.width=1080;c.height=1920;
+const g=c.getContext('2d');
+const bg=g.createLinearGradient(0,0,0,1920);
+bg.addColorStop(0,'#f9f2e2');bg.addColorStop(1,'#efe2c6');
+g.fillStyle=bg;g.fillRect(0,0,1080,1920);
+for(let i=0;i<2400;i++){
+const a=Math.random()*.06;
+g.fillStyle=Math.random()<.5?'rgba(70,50,30,'+a.toFixed(3)+')':'rgba(255,250,235,'+a.toFixed(3)+')';
+g.fillRect(Math.random()*1080,Math.random()*1920,2,2);
+}
+g.setLineDash([10,9]);g.lineWidth=3;g.strokeStyle='rgba(193,74,50,.45)';
+rr(g,30,30,1020,1860,26);g.stroke();g.setLineDash([]);
+g.textAlign='center';g.textBaseline='alphabetic';
+g.font='700 160px "Amatic SC", Rubik, sans-serif';
+g.fillStyle='rgba(233,180,76,.45)';g.fillText('Горка!',545,235);
+g.fillStyle='#c14a32';g.fillText('Горка!',540,230);
+g.fillStyle='#1f4d3f';g.font='700 26px Rubik, sans-serif';
+g.fillText('НОВОГОДНИЙ СПУСК НА САНКАХ',540,285);
+const s=el.cvs;
+const dx=270,dy=330,dw=540,dh=900;
+if(s.width&&s.height){
+const sc=Math.max(dw/s.width,dh/s.height);
+const sw=dw/sc,sh=dh/sc;
+const sy=Math.max(0,Math.min(s.height-sh,s.height*.82-sh*.75));
+g.save();rr(g,dx,dy,dw,dh,20);g.clip();
+g.drawImage(s,(s.width-sw)/2,sy,sw,sh,dx,dy,dw,dh);
+g.restore();
+}else{
+g.fillStyle='#e2d3b3';rr(g,dx,dy,dw,dh,20);g.fill();
+}
+g.lineWidth=4;g.strokeStyle='rgba(74,44,30,.4)';rr(g,dx,dy,dw,dh,20);g.stroke();
+if(newRecord){
+g.save();
+g.font='700 24px Rubik, sans-serif';
+const label='НОВЫЙ РЕКОРД',tw=g.measureText(label).width+48;
+g.translate(dx+dw-tw/2-14,dy+34);g.rotate(-3*Math.PI/180);
+const rg=g.createLinearGradient(0,-22,0,22);
+rg.addColorStop(0,'#f4cd74');rg.addColorStop(1,'#dfa33e');
+g.fillStyle=rg;rr(g,-tw/2,-22,tw,44,22);g.fill();
+g.lineWidth=3;g.strokeStyle='#a87a24';g.stroke();
+g.fillStyle='#5a3a10';g.fillText(label,0,8);
+g.restore();
+}
+g.fillStyle='rgba(74,44,30,.6)';g.font='700 26px Rubik, sans-serif';g.fillText('С Ч Ё Т',540,1300);
+g.font='700 180px "Amatic SC", Rubik, sans-serif';
+g.fillStyle='rgba(233,180,76,.4)';g.fillText(fmt(lastScore),545,1455);
+g.fillStyle='#c14a32';g.fillText(fmt(lastScore),540,1450);
+const rows=[['ДИСТАНЦИЯ',fmt(lastDist)+' м'],['ЖЕТОНЫ','+'+fmt(lastTokens)],['РЕКОРД',fmt(save.best)]];
+const bw=(1080-128-40)/3;
+for(let i=0;i<3;i++){
+const bx=64+i*(bw+20);
+g.fillStyle='rgba(255,250,238,.85)';rr(g,bx,1480,bw,104,16);g.fill();
+g.lineWidth=2.5;g.strokeStyle='rgba(74,44,30,.25)';g.stroke();
+g.fillStyle='rgba(74,44,30,.6)';g.font='700 19px Rubik, sans-serif';g.fillText(rows[i][0],bx+bw/2,1516);
+g.fillStyle='#4a2c1e';g.font='700 56px "Amatic SC", Rubik, sans-serif';g.fillText(rows[i][1],bx+bw/2,1570);
+}
+g.fillStyle='#1f4d3f';g.font='700 42px Rubik, sans-serif';g.fillText('Сможешь проехать дальше?',540,1652);
+let link=gameLink(),fs=24;
+g.fillStyle='#2b4a6f';g.font='500 '+fs+'px Rubik, sans-serif';
+while(g.measureText(link).width>900&&fs>14){fs-=2;g.font='500 '+fs+'px Rubik, sans-serif';}
+g.fillText(link,540,1702);
+let blob=null,url='';
+try{blob=await new Promise(r=>c.toBlob(r,'image/png'));}catch(e){}
+try{url=c.toDataURL('image/png');}catch(e){}
+return {blob:blob,url:url};
+}
+function updateShareButtons(){
+const ready=!!(shareCard.blob||shareCard.url);
+el.shareSave.disabled=!shareCard.blob;
+el.shareSend.hidden=!navigator.share;
+el.shareSend.disabled=!ready;
+el.shareStory.hidden=!(VK.bridge&&VK.ready);
+el.shareStory.disabled=!shareCard.url;
+}
+function setBusy(btn,txt){
+btn.dataset.old=btn.innerHTML;
+btn.disabled=true;
+btn.innerHTML='<svg class="ic spin" aria-hidden="true"><use href="#i-flake"/></svg><span>'+txt+'</span>';
+}
+function clearBusy(btn){
+if(btn.dataset.old){btn.innerHTML=btn.dataset.old;delete btn.dataset.old;}
+btn.disabled=false;
+}
+async function openShare(){
+if(shareBusy)return;
+shareOpen=true;
+shareCard={blob:null,url:''};
+el.shareImg.hidden=true;
+el.shareLoading.hidden=false;
+el.shareLoading.querySelector('span').textContent='Собираем открытку…';
+setState('gameover');
+updateShareButtons();
+AudioFX.paper();
+shareBusy=true;
+try{
+shareCard=await makeCard();
+if(shareCard.url){
+el.shareImg.src=shareCard.url;
+el.shareImg.hidden=false;
+el.shareLoading.hidden=true;
+}else{
+el.shareLoading.querySelector('span').textContent='Картинку собрать не удалось — можно скопировать текст со ссылкой.';
+}
+}catch(e){
+el.shareLoading.querySelector('span').textContent='Картинку собрать не удалось — можно скопировать текст со ссылкой.';
+}
+shareBusy=false;
+updateShareButtons();
+}
+function closeShare(){
+shareOpen=false;
+setState('gameover');
+requestAnimationFrame(()=>{try{el.btnShare.focus({preventScroll:true});}catch(e){}});
+}
+function saveCard(){
+if(!shareCard.blob){toast('Картинка ещё готовится','i-flake');return;}
+try{
+const u=URL.createObjectURL(shareCard.blob);
+const a=document.createElement('a');
+a.href=u;a.download='gorka-'+lastScore+'.png';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(u),6000);
+AudioFX.click();
+toast('Картинка сохранена','i-download');
+}catch(e){toast('Сохранить не удалось — сделайте снимок экрана','i-flake');}
+}
+async function sendCard(){
+if(shareBusy)return;
+const text=shareText();
+try{
+if(shareCard.blob&&typeof File==='function'&&navigator.canShare){
+const f=new File([shareCard.blob],'gorka.png',{type:'image/png'});
+if(navigator.canShare({files:[f]})){
+shareBusy=true;
+await navigator.share({files:[f],text:text,title:'Горка!'});
+shareBusy=false;
+toast('Спасибо, что делишься!','i-share');
+return;
+}
+}
+if(navigator.share){
+shareBusy=true;
+await navigator.share({title:'Горка!',text:text});
+shareBusy=false;
+toast('Ссылка отправлена','i-share');
+return;
+}
+}catch(e){
+shareBusy=false;
+if(isCancel(e))return;
+}
+const ok=await copyText(text);
+toast(ok?'Текст со ссылкой скопирован':'Поделиться не получилось — сохраните картинку',ok?'i-copy':'i-flake');
+}
+async function storyCard(){
+if(shareBusy)return;
+if(!VK.bridge||!VK.ready||!shareCard.url){
+toast('История доступна только внутри приложения VK','i-flake');
+return;
+}
+shareBusy=true;
+setBusy(el.shareStory,'Открываем историю…');
+let ok=false,cancelled=false;
+try{
+await VK.bridge.send('VKWebAppShowStoryBox',{
+background_type:'image',
+blob:shareCard.url,
+attachment:{text:'go_to',type:'url',url:gameLink()}
+});
+ok=true;
+}catch(e){
+if(isCancel(e))cancelled=true;
+else{
+try{
+await VK.bridge.send('VKWebAppShowStoryBox',{background_type:'image',blob:shareCard.url});
+ok=true;
+}catch(e2){if(isCancel(e2))cancelled=true;}
+}
+}
+clearBusy(el.shareStory);
+shareBusy=false;
+updateShareButtons();
+if(ok)toast('Открытка в редакторе истории','i-story');
+else if(cancelled)toast('Публикация отменена','i-flake');
+else toast('История недоступна — сохраните картинку и добавьте её вручную','i-download');
+}
+async function copyShareText(){
+const ok=await copyText(shareText());
+AudioFX.click();
+toast(ok?'Текст со ссылкой скопирован':'Скопировать не удалось',ok?'i-copy':'i-flake');
+}
 /* ============================== UI & state ============================== */
 let wardrobeOpen=false;
 function setState(s){
@@ -1671,16 +1911,17 @@ document.body.dataset.state=s;
 el.menu.hidden=!(s==='menu'&&!wardrobeOpen);
 el.ward.hidden=!wardrobeOpen;
 el.pause.hidden=s!=='paused';
-el.over.hidden=s!=='gameover';
+el.over.hidden=!(s==='gameover'&&!shareOpen);
+el.share.hidden=!shareOpen;
 if(s!=='playing'){
 el.cdWrap.classList.remove('show','go');
 el.hint.classList.remove('show');
 if(goTimer){clearTimeout(goTimer);goTimer=null;}
 }
-const scr=s==='menu'?(wardrobeOpen?el.ward:el.menu):s==='paused'?el.pause:s==='gameover'?el.over:null;
+const scr=s==='menu'?(wardrobeOpen?el.ward:el.menu):s==='paused'?el.pause:s==='gameover'?(shareOpen?el.share:el.over):null;
 if(scr){
 requestAnimationFrame(()=>{
-const f=scr.querySelector('[data-autofocus]')||scr.querySelector('button');
+const f=scr.querySelector('[data-autofocus]:not([hidden]):not([disabled])')||scr.querySelector('button:not([hidden]):not([disabled])');
 if(f)try{f.focus({preventScroll:true});}catch(e){try{f.focus();}catch(_){}}
 });
 }
@@ -1747,7 +1988,7 @@ el.hudRecordVal.textContent=fmt(save.best);
 function startRun(){
 if(state==='playing')return;
 refreshDaily();
-wardrobeOpen=false;
+wardrobeOpen=false;shareOpen=false;
 resetRun(false);
 phase='intro';introT=1.35;cdShown='';
 setState('playing');
@@ -1768,7 +2009,7 @@ phase='intro';introT=.9;cdShown='';
 setState('playing');
 }
 function toMenu(){
-wardrobeOpen=false;
+wardrobeOpen=false;shareOpen=false;
 resetRun(true);
 phase='run';
 setState('menu');
@@ -1783,7 +2024,7 @@ else location.href=COMMUNITY_URL;
 }catch(e){location.href=COMMUNITY_URL;}
 }
 function finishRun(){
-lastScore=score;lastDist=Math.floor(dist);
+lastScore=score;lastDist=Math.floor(dist);lastTokens=tokensRun;
 save.runs++;save.wallet+=tokensRun;
 newRecord=score>save.best&&score>0;
 if(newRecord)save.best=score;
@@ -1795,6 +2036,7 @@ el.overTokens.textContent='+'+fmt(tokensRun);
 el.overBest.textContent=fmt(save.best);
 el.overScore.textContent='0';
 addTween(.9,k=>{el.overScore.textContent=fmt(Math.round(lastScore*k));});
+shareOpen=false;
 setState('gameover');
 updateAdButtons();
 if(newRecord){AudioFX.record();VK.tap('light');}
@@ -1817,6 +2059,7 @@ phase='intro';introT=1.0;cdShown='';
 invuln=2.6;
 obstacles=obstacles.filter(o=>o.d-dist>14);
 playerX=0;playerV=0;speed*=.7;
+shareOpen=false;
 setState('playing');
 AudioFX.go();
 toast('Вторая попытка! Держись','i-sled');
@@ -1824,133 +2067,6 @@ if(document.hidden)pauseGame(true);
 }else{
 toast('Ролик недоступен — можно просто начать заново','i-video');
 }
-}
-function gameLink(){
-  const id=new URLSearchParams(location.search).get('vk_app_id');
-  return id?('https://vk.com/app'+id):(location.origin+location.pathname);
-}
-function shareText(){
-  return 'Я проехал '+fmt(lastDist)+' м и набрал '+fmt(lastScore)+' '+plural(lastScore,'очко','очка','очков')+' в «Горке!» — уютном новогоднем раннере на санках.\nСможешь проехать дальше? '+gameLink();
-}
-function isCancel(e){
-  try{
-    const d=e&&e.error_data?e.error_data:null;
-    if(d&&(d.error_code===4||/denied|cancel/i.test(String(d.error_reason||''))))return true;
-  }catch(_){}
-  return !!(e&&e.name==='AbortError');
-}
-async function makeCard(){
-  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
-  const c=document.createElement('canvas');c.width=1080;c.height=1920;
-  const g=c.getContext('2d');
-  const bg=g.createLinearGradient(0,0,0,1920);
-  bg.addColorStop(0,'#f9f2e2');bg.addColorStop(1,'#efe2c6');
-  g.fillStyle=bg;g.fillRect(0,0,1080,1920);
-  for(let i=0;i<2200;i++){
-    const a=Math.random()*.06;
-    g.fillStyle=Math.random()<.5?'rgba(70,50,30,'+a.toFixed(3)+')':'rgba(255,250,235,'+a.toFixed(3)+')';
-    g.fillRect(Math.random()*1080,Math.random()*1920,2,2);
-  }
-  g.setLineDash([10,9]);g.lineWidth=3;g.strokeStyle='rgba(193,74,50,.45)';
-  rr(g,30,30,1020,1860,26);g.stroke();g.setLineDash([]);
-  g.textAlign='center';g.textBaseline='alphabetic';
-  g.font='700 170px "Amatic SC", sans-serif';
-  g.fillStyle='rgba(233,180,76,.45)';g.fillText('Горка!',545,255);
-  g.fillStyle='#c14a32';g.fillText('Горка!',540,250);
-  g.fillStyle='#1f4d3f';g.font='700 26px Rubik, sans-serif';
-  g.fillText('НОВОГОДНИЙ СПУСК НА САНКАХ',540,305);
-  const s=el.cvs;
-  if(s.width&&s.height){
-    const dx=190,dy=350,dw=700,dh=900;
-    const sc=Math.max(dw/s.width,dh/s.height);
-    const sw=dw/sc,sh=dh/sc;
-    const sy=Math.max(0,Math.min(s.height-sh,s.height*0.82-sh*0.8));
-    g.save();rr(g,dx,dy,dw,dh,20);g.clip();
-    g.drawImage(s,(s.width-sw)/2,sy,sw,sh,dx,dy,dw,dh);
-    g.restore();
-    g.lineWidth=4;g.strokeStyle='rgba(74,44,30,.4)';rr(g,dx,dy,dw,dh,20);g.stroke();
-  }
-  g.fillStyle='rgba(74,44,30,.6)';g.font='700 26px Rubik, sans-serif';g.fillText('С Ч Ё Т',540,1330);
-  g.font='700 190px "Amatic SC", sans-serif';
-  g.fillStyle='rgba(233,180,76,.4)';g.fillText(fmt(lastScore),545,1495);
-  g.fillStyle='#c14a32';g.fillText(fmt(lastScore),540,1490);
-  const rows=[['ДИСТАНЦИЯ',fmt(lastDist)+' м'],['ЖЕТОНЫ','+'+fmt(tokensRun)],['РЕКОРД',fmt(save.best)]];
-  for(let i=0;i<3;i++){
-    const bx=64+i*324;
-    g.fillStyle='rgba(255,250,238,.85)';rr(g,bx,1530,304,110,16);g.fill();
-    g.lineWidth=2.5;g.strokeStyle='rgba(74,44,30,.25)';g.stroke();
-    g.fillStyle='rgba(74,44,30,.6)';g.font='700 20px Rubik, sans-serif';g.fillText(rows[i][0],bx+152,1568);
-    g.fillStyle='#4a2c1e';g.font='700 58px "Amatic SC", sans-serif';g.fillText(rows[i][1],bx+152,1625);
-  }
-  g.fillStyle='#1f4d3f';g.font='700 44px Rubik, sans-serif';g.fillText('Сможешь проехать дальше?',540,1712);
-  let link=gameLink(),fs=24;
-  g.fillStyle='#2b4a6f';g.font='500 '+fs+'px Rubik, sans-serif';
-  while(g.measureText(link).width>900&&fs>15){fs-=2;g.font='500 '+fs+'px Rubik, sans-serif';}
-  g.fillText(link,540,1762);
-  let blob=null,url='';
-  try{ blob=await new Promise(r=>c.toBlob(r,'image/png')); }catch(e){}
-  try{ url=c.toDataURL('image/png'); }catch(e){}
-  return {blob:blob,url:url};
-}
-async function saveCard(blob){
-  if(!blob)return false;
-  try{
-    const u=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=u;a.download='gorka-'+lastScore+'.png';
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(u),5000);
-    return true;
-  }catch(e){return false;}
-}
-async function copyShare(){
-  const t=shareText();
-  try{await navigator.clipboard.writeText(t);return true;}catch(e){}
-  try{
-    const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';
-    document.body.appendChild(ta);ta.focus();ta.select();
-    const ok=document.execCommand('copy');ta.remove();return ok;
-  }catch(e){return false;}
-}
-async function shareResult(){
-  if(el.btnShare.disabled)return;
-  el.btnShare.disabled=true;
-  const done=(msg,icon)=>{el.btnShare.disabled=false;toast(msg,icon||'i-share');};
-  toast('Готовим открытку…','i-flake');
-  let card={blob:null,url:''};
-  try{ card=await makeCard(); }catch(e){}
-  if(VK.bridge&&VK.ready&&card.url){
-    try{
-      await VK.bridge.send('VKWebAppShowStoryBox',{
-        background_type:'image',
-        blob:card.url,
-        attachment:{text:'go_to',url:gameLink()}
-      });
-      return done('Открытка отправлена в историю');
-    }catch(e){
-      if(isCancel(e))return done('Публикация отменена','i-flake');
-    }
-  }
-  try{
-    if(card.blob&&typeof File==='function'&&navigator.canShare){
-      const f=new File([card.blob],'gorka.png',{type:'image/png'});
-      if(navigator.canShare({files:[f]})){
-        await navigator.share({files:[f],text:shareText(),title:'Горка!'});
-        return done('Спасибо, что делишься!');
-      }
-    }
-  }catch(e){ if(isCancel(e))return done('Отменено','i-flake'); }
-  if(VK.bridge&&VK.ready){
-    try{
-      await VK.bridge.send('VKWebAppShare',{link:gameLink()});
-      return done('Ссылка на игру отправлена');
-    }catch(e){ if(isCancel(e))return done('Отменено','i-flake'); }
-  }
-  const saved=await saveCard(card.blob);
-  const copied=await copyShare();
-  if(saved&&copied)return done('Картинка сохранена, текст со ссылкой скопирован','i-check');
-  if(copied)return done('Текст со ссылкой скопирован','i-check');
-  if(saved)return done('Картинка сохранена в загрузки','i-check');
-  return done('Поделиться не получилось — попробуй ещё раз','i-flake');
 }
 function renderMenu(){
 refreshDaily();
@@ -2120,13 +2236,12 @@ toast('Ролик недоступен — жетоны тоже подойду�
 function openWardrobe(){
 wardrobeOpen=true;
 updateWardrobe();
-el.ward.hidden=false;el.menu.hidden=true;
+setState('menu');
 requestAnimationFrame(()=>{try{el.ward.querySelector('#btnCloseWardrobe').focus({preventScroll:true});}catch(e){}});
 }
 function closeWardrobe(){
 wardrobeOpen=false;
-el.ward.hidden=true;
-if(state==='menu')el.menu.hidden=false;
+setState('menu');
 requestAnimationFrame(()=>{try{$('#btnWardrobe').focus({preventScroll:true});}catch(e){}});
 }
 function checkOrientation(){
@@ -2146,7 +2261,12 @@ on($('#btnPauseRestart'),startRun);
 on($('#btnPauseMenu'),toMenu);
 on(el.btnAgain,startRun);
 on($('#btnOverMenu'),toMenu);
-on(el.btnShare,shareResult);
+on(el.btnShare,openShare);
+on(el.shareClose,closeShare);
+on(el.shareSave,saveCard);
+on(el.shareSend,sendCard);
+on(el.shareStory,storyCard);
+on(el.shareCopy,copyShareText);
 on(el.btnAdContinue,adContinue);
 on(el.btnDaily,claimDaily);
 on(el.btnStreak,claimStreak);
@@ -2190,7 +2310,7 @@ document.addEventListener('keydown',e=>{
 if(state==='playing'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
 if(e.code==='Space'&&e.target===document.body)e.preventDefault();
 if(e.code==='Tab'){
-const trap=!el.ward.hidden?el.ward:!el.pause.hidden?el.pause:!el.over.hidden?el.over:null;
+const trap=shareOpen?el.share:!el.ward.hidden?el.ward:!el.pause.hidden?el.pause:!el.over.hidden?el.over:null;
 if(trap){
 const f=Array.from(trap.querySelectorAll('button')).filter(b=>!b.disabled&&!b.hidden&&b.offsetParent!==null);
 if(f.length){
@@ -2213,7 +2333,8 @@ if(e.code==='KeyP'||e.code==='Escape')resumeGame();
 if(wardrobeOpen){if(e.code==='Escape')closeWardrobe();}
 else if((e.code==='Enter'||e.code==='Space')&&e.target===document.body)startRun();
 }else if(state==='gameover'){
-if(e.code==='KeyR')startRun();
+if(shareOpen){if(e.code==='Escape')closeShare();}
+else if(e.code==='KeyR')startRun();
 }
 });
 document.addEventListener('keyup',e=>keys.delete(e.code));
@@ -2265,6 +2386,7 @@ buildWardrobe();
 renderMenu();
 updateWardrobe();
 updateAudioUI();
+updateShareButtons();
 resetRun(true);
 setState('menu');
 loadBridge();
@@ -2275,3 +2397,4 @@ if(window.__gorkaFail)window.__gorkaFail('Ошибка запуска: '+(err&&e
 </script>
 </body>
 </html>
+```
