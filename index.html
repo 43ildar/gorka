@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -85,7 +84,13 @@ background:linear-gradient(180deg,#f7efdd,#eadbbd);color:var(--ink);display:flex
 box-shadow:0 3px 0 rgba(74,44,30,.3),0 6px 12px rgba(15,25,20,.2);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
 .ibtn:active,.ibtn.is-pressed{transform:translateY(3px);box-shadow:0 0 0 rgba(74,44,30,.3)}
 .ibtn.muted{color:rgba(74,44,30,.45)}
-#btnPause{display:none}
+#btnSettings svg.ic{width:24px;height:24px;color:var(--pine);transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
+#btnSettings:hover svg.ic{transform:rotate(45deg)}
+#btnSettings:active svg.ic{transform:rotate(90deg)}
+#btnPause{display:none;width:58px;height:58px;border-width:2.5px;
+box-shadow:0 4px 0 rgba(74,44,30,.32),0 8px 16px rgba(15,25,20,.24)}
+#btnPause svg.ic{width:28px;height:28px}
+#btnPause:active{transform:translateY(4px);box-shadow:0 0 0 rgba(74,44,30,.32)}
 body[data-state="playing"] #btnPause{display:flex}
 @media (max-width:440px){
 .ibtn{width:40px;height:40px}
@@ -95,6 +100,9 @@ body[data-state="playing"] #btnPause{display:flex}
 .chip{padding:6px 9px}
 #hudTokens{padding:7px 9px;gap:5px}
 #hudScoreVal{font-size:30px}
+#btnSettings svg.ic{width:22px;height:22px}
+#btnPause{width:54px;height:54px}
+#btnPause svg.ic{width:26px;height:26px}
 }
 #steer{position:absolute;left:0;right:0;bottom:0;z-index:30;display:none;justify-content:space-between;
 padding:0 calc(16px + var(--sar)) calc(14px + var(--sab)) calc(16px + var(--sal));pointer-events:none}
@@ -167,6 +175,7 @@ box-shadow:0 5px 0 var(--sh),0 12px 22px rgba(20,20,10,.22);transition:transform
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sh),0 4px 8px rgba(0,0,0,.2)}
 .btn-paper{--sh:#b9a17c;background:linear-gradient(180deg,#f9f2e2,#e7d8b8);color:var(--ink);border-color:#b9a17c}
 .btn-gold{--sh:var(--gold-deep);background:linear-gradient(180deg,#f4cd74,#dfa33e);color:#5a3a10;border-color:var(--gold-deep)}
+.btn-pine{--sh:#123a2e;background:linear-gradient(180deg,#2c6b56,#1f4d3f);color:#f7efdd;border-color:#123a2e}
 .btn-ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-soft);font-weight:600;font-size:14px;padding:10px 14px}
 .btn-ghost:hover{background:rgba(74,44,30,.08);filter:none}
 .btn-ghost:active{transform:scale(.97);box-shadow:none}
@@ -198,6 +207,7 @@ box-shadow:0 5px 0 var(--sh),0 12px 22px rgba(20,20,10,.22);transition:transform
 .dots i{width:15px;height:15px;border-radius:50%;background:var(--paper3);border:1.5px solid rgba(74,44,30,.3)}
 .dots i.on{background:radial-gradient(circle at 35% 30%,#f6d98a,#dfa33e);border-color:var(--gold-deep)}
 .menu-foot{margin-top:12px;text-align:center;font-size:11.5px;color:rgba(74,44,30,.62);line-height:1.5}
+.invite-note{font-size:11px;color:rgba(74,44,30,.6);margin-top:7px;line-height:1.45;text-align:center}
 h2{font-family:'Amatic SC',Rubik,cursive;font-weight:700;font-size:44px;font-size:clamp(44px,12vw,58px);line-height:.9;color:var(--pine)}
 .sub{font-size:13.5px;color:var(--ink-soft);margin:6px 0 16px;line-height:1.45}
 #screen-pause .card,#screen-over .card{text-align:center}
@@ -218,7 +228,7 @@ color:#5a3a10;border:2px solid var(--gold-deep);border-radius:999px;padding:7px 
 .challenge{font-size:11.5px;color:var(--pine);background:rgba(31,77,63,.09);border:1.5px dashed rgba(31,77,63,.3);border-radius:11px;padding:8px 10px;margin-top:10px;line-height:1.4}
 #screen-share .card{max-width:460px;text-align:center}
 #screen-share .ward-head h2{font-size:38px;text-align:left}
-#screen-share .sub{text-align:left}
+#screen-share .sub{text-align:left;font-weight:600;color:var(--brick);margin-bottom:10px}
 .share-frame{display:flex;align-items:center;justify-content:center;min-height:180px;max-height:44vh;
 border:2px solid rgba(74,44,30,.35);border-radius:16px;overflow:hidden;
 background:linear-gradient(180deg,#f9f2e2,#e7d8b8);box-shadow:0 4px 0 rgba(74,44,30,.25)}
@@ -227,6 +237,12 @@ background:linear-gradient(180deg,#f9f2e2,#e7d8b8);box-shadow:0 4px 0 rgba(74,44
 .share-hint{font-size:11px;color:rgba(74,44,30,.62);margin-top:10px;line-height:1.45}
 .spin{animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+#screen-settings .card{max-width:432px}
+#screen-settings .ward-head h2{font-size:40px;text-align:left}
+#screen-settings .sub{text-align:left}
+.set-sec{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--pine);margin:16px 0 8px;display:flex;align-items:center;gap:7px}
+.set-sec::after{content:'';flex:1;height:1.5px;background:rgba(31,77,63,.2);border-radius:2px}
+.set-note{font-size:11.5px;color:rgba(74,44,30,.6);margin-top:12px;line-height:1.5}
 #screen-wardrobe .card{max-width:460px}
 .ward-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .ward-head h2{flex:1;font-size:44px}
@@ -283,6 +299,7 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 @media (prefers-reduced-motion:reduce){
 .title-sled,.ribbon,.bar i,#landscape svg,.spin{animation:none}
 .card,.toast,#hint{animation-duration:.01s}
+#btnSettings svg.ic{transition:none}
 }
 </style>
 </head>
@@ -295,6 +312,8 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M9.4 17.5V6.2l10-2.2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.8" cy="17.5" r="2.7" fill="currentColor"/><circle cx="16.8" cy="15" r="2.7" fill="currentColor"/></symbol>
 <symbol id="i-note-off" viewBox="0 0 24 24"><path d="M9.4 17.5V6.2l10-2.2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.8" cy="17.5" r="2.7" fill="currentColor"/><circle cx="16.8" cy="15" r="2.7" fill="currentColor"/><path d="M4 4l16.5 16.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.09 2.18 L13.91 2.18 L13.52 4.55 L16.19 5.66 L17.59 3.71 L20.29 6.41 L18.34 7.81 L19.45 10.48 L21.82 10.09 L21.82 13.91 L19.45 13.52 L18.34 16.19 L20.29 17.59 L17.59 20.29 L16.19 18.34 L13.52 19.45 L13.91 21.82 L10.09 21.82 L10.48 19.45 L7.81 18.34 L6.41 20.29 L3.71 17.59 L5.66 16.19 L4.55 13.52 L2.18 13.91 L2.18 10.09 L4.55 10.48 L5.66 7.81 L3.71 6.41 L6.41 3.71 L7.81 5.66 L10.48 4.55 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-invite" viewBox="0 0 24 24"><circle cx="9" cy="7.6" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.2 19.4c0-3.2 2.6-5.4 5.8-5.4 1.5 0 2.9.5 3.9 1.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.6 13.4v6.2M14.5 16.5h6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e9b44c" stroke="#8a5a36" stroke-width="1.8"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#8a5a36" stroke-width="1" opacity=".55"/><path d="M12 7.6l1.3 2.7 2.9.3-2.2 2 .7 2.8-2.7-1.5-2.7 1.5.7-2.8-2.2-2 2.9-.3z" fill="#8a5a36"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -341,9 +360,7 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>
 <span id="hudTokensVal">0</span>
 </div>
-<button type="button" class="ibtn" data-music aria-label="Выключить музыку, звуки останутся" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></button>
 <button type="button" class="ibtn" id="btnPause" aria-label="Пауза"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
-<button type="button" class="ibtn" data-sound aria-label="Выключить весь звук" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button>
 </div>
 </header>
 <div id="steer">
@@ -357,7 +374,7 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
 <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-flake"/></svg>Новогодний раннер</span>
-<button type="button" class="ibtn" data-sound style="width:40px;height:40px" aria-label="Выключить весь звук" aria-pressed="true"><svg class="ic" style="width:19px;height:19px" aria-hidden="true"><use href="#i-sound"/></svg></button>
+<button type="button" class="ibtn" id="btnSettings" aria-label="Настройки звука и музыки"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
 </div>
 <div class="title-row">
 <h1>Горка!</h1>
@@ -390,7 +407,20 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <p>Заходи каждый день — подарок растёт.</p>
 <div class="panel-foot" style="margin-top:8px"><span class="cnt" id="streakNext"></span><button type="button" class="btn btn-gold btn-sm" id="btnStreak">Забрать</button></div>
 </div>
-<div class="ward-sec">Звук и музыка</div>
+<button type="button" class="btn btn-pine" id="btnInvite" style="width:100%;margin-top:16px"><svg class="ic" aria-hidden="true"><use href="#i-invite"/></svg><span>Пригласить друзей</span></button>
+<p class="invite-note">Откроется список друзей VK, которые ещё не катались с горки.</p>
+<button type="button" class="btn btn-paper" id="btnCommunity" style="width:100%;margin-top:10px"><svg class="ic" aria-hidden="true"><use href="#i-community"/></svg>Сообщество игры в VK</button>
+<p class="menu-foot">Делитесь рекордами, пишите предложения и замечания для улучшения горки. Давайте лепить её вместе :)</p>
+</div>
+</section>
+<section class="screen" id="screen-settings" hidden role="dialog" aria-modal="true" aria-label="Настройки">
+<div class="card">
+<div class="ward-head">
+<h2>Настройки</h2>
+<button type="button" class="ibtn" id="btnCloseSettings" aria-label="Закрыть настройки"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+</div>
+<p class="sub" style="margin-bottom:4px">Музыка и звуки включаются независимо друг от друга.</p>
+<div class="set-sec">Звук и музыка</div>
 <div class="audio-panel" style="margin-top:0">
 <button type="button" class="audio-row" data-switch="music" role="switch" aria-checked="true" aria-label="Музыка">
 <svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>
@@ -404,9 +434,15 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <span class="audio-state" data-switch-state>вкл</span>
 <span class="switch" aria-hidden="true"><i></i></span>
 </button>
+<button type="button" class="audio-row" data-sound aria-pressed="true" aria-label="Выключить весь звук">
+<svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg>
+<span class="audio-name">Весь звук сразу</span>
+<span class="audio-state" data-master-state>вкл</span>
+<span class="switch" aria-hidden="true"><i></i></span>
+</button>
 </div>
-<button type="button" class="btn btn-paper" id="btnCommunity" style="width:100%;margin-top:16px"><svg class="ic" aria-hidden="true"><use href="#i-community"/></svg>Сообщество игры в VK</button>
-<p class="menu-foot">Делитесь рекордами, пишите предложения и замечания для улучшения горки. Давайте лепить её вместе :)</p>
+<p class="set-note">Во время заезда эти же переключатели доступны на паузе — кнопка справа сверху.</p>
+<button type="button" class="btn btn-big" id="btnSettingsDone" data-autofocus style="margin-top:16px"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Готово</button>
 </div>
 </section>
 <section class="screen" id="screen-pause" hidden role="dialog" aria-modal="true" aria-label="Пауза">
@@ -429,6 +465,12 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg>
 <span class="audio-name">Звуки</span>
 <span class="audio-state" data-switch-state>вкл</span>
+<span class="switch" aria-hidden="true"><i></i></span>
+</button>
+<button type="button" class="audio-row" data-sound aria-pressed="true" aria-label="Выключить весь звук">
+<svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg>
+<span class="audio-name">Весь звук сразу</span>
+<span class="audio-state" data-master-state>вкл</span>
 <span class="switch" aria-hidden="true"><i></i></span>
 </button>
 </div>
@@ -462,7 +504,7 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <h2>Открытка заезда</h2>
 <button type="button" class="ibtn" id="btnShareClose" aria-label="Закрыть открытку"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
 </div>
-<p class="sub" style="margin-bottom:10px">Готовая картинка с вашим счётом и ссылкой на игру.</p>
+<p class="sub">Поделись ею с друзьями</p>
 <div class="share-frame">
 <div class="share-loading" id="shareLoading"><svg class="ic spin" aria-hidden="true"><use href="#i-flake"/></svg><span>Собираем открытку…</span></div>
 <img id="shareImg" alt="Открытка с результатом заезда" hidden>
@@ -471,9 +513,9 @@ h1{font-size:52px;font-size:clamp(52px,14vw,68px)}.card{padding:18px 16px}.lede{
 <button type="button" class="btn btn-big" id="btnShareStory" data-autofocus><svg class="ic" aria-hidden="true"><use href="#i-story"/></svg><span>Добавить в историю VK</span></button>
 <button type="button" class="btn btn-paper" id="btnShareFriend"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Отправить другу</span></button>
 <button type="button" class="btn btn-paper" id="btnShareSend" hidden><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Отправить в другое приложение</span></button>
-<button type="button" class="btn btn-ghost" id="btnShareCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать текст со ссылкой</button>
+<button type="button" class="btn btn-ghost" id="btnShareCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать текст результата</button>
 </div>
-<p class="share-hint">В истории появится кнопка «Играть» со ссылкой на игру. Другу уйдёт сообщение с вашим результатом и приглашением проехать дальше.</p>
+<p class="share-hint">Скопированное приглашение можно отправить в любом мессенджере другу, чтобы позвать его покататься с горки.</p>
 </div>
 </section>
 <section class="screen" id="screen-wardrobe" hidden role="dialog" aria-modal="true" aria-label="Гардероб">
@@ -518,7 +560,7 @@ const el={
 stage:$('#stage'),cvs:$('#game'),hudScoreVal:$('#hudScoreVal'),hudRecordVal:$('#hudRecordVal'),
 hudTokens:$('#hudTokens'),hudTokensVal:$('#hudTokensVal'),cdWrap:$('#countdown'),cdNum:$('#cdNum'),
 hint:$('#hint'),hintText:$('#hintText'),hintUse:$('#hintUse'),
-menu:$('#screen-menu'),pause:$('#screen-pause'),over:$('#screen-over'),ward:$('#screen-wardrobe'),share:$('#screen-share'),
+menu:$('#screen-menu'),pause:$('#screen-pause'),over:$('#screen-over'),ward:$('#screen-wardrobe'),share:$('#screen-share'),settings:$('#screen-settings'),
 menuRecord:$('#menuRecord'),menuWallet:$('#menuWallet'),dailyBar:$('#dailyBar'),dailyFill:$('#dailyFill'),
 dailyText:$('#dailyText'),btnDaily:$('#btnDaily'),streakLabel:$('#streakLabel'),streakDots:$('#streakDots'),
 streakNext:$('#streakNext'),btnStreak:$('#btnStreak'),overRibbon:$('#overRibbon'),overPhrase:$('#overPhrase'),
@@ -526,6 +568,7 @@ overScore:$('#overScore'),overDist:$('#overDist'),overTokens:$('#overTokens'),ov
 btnAdContinue:$('#btnAdContinue'),adNote:$('#adNote'),btnShare:$('#btnShare'),wardWallet:$('#wardWallet'),
 wardScarves:$('#wardScarves'),wardSleds:$('#wardSleds'),toasts:$('#toasts'),landscape:$('#landscape'),
 btnStart:$('#btnStart'),btnAgain:$('#btnAgain'),btnResume:$('#btnResume'),steerL:$('#steerL'),steerR:$('#steerR'),btnPause:$('#btnPause'),
+btnInvite:$('#btnInvite'),
 shareImg:$('#shareImg'),shareLoading:$('#shareLoading'),shareStory:$('#btnShareStory'),shareFriend:$('#btnShareFriend'),
 shareSend:$('#btnShareSend'),shareCopy:$('#btnShareCopy'),shareClose:$('#btnShareClose')
 };
@@ -556,7 +599,7 @@ sleds:[
 const ALL_ITEMS=CATALOG.scarves.concat(CATALOG.sleds);
 function todayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function yesterdayKey(){const d=new Date();d.setDate(d.getDate()-1);return todayKey(d);}
-const DEFAULTS=()=>({v:1,best:0,wallet:0,runs:0,owned:['sc_red','sl_wood'],equip:{scarf:'sc_red',sled:'sl_wood'},music:true,sfx:true,hints:false,
+const DEFAULTS=()=>({v:1,best:0,wallet:0,runs:0,invites:0,owned:['sc_red','sl_wood'],equip:{scarf:'sc_red',sled:'sl_wood'},music:true,sfx:true,hints:false,
 daily:{date:todayKey(),goal:25,progress:0,claimed:false,notified:false},streak:{count:0,last:''}});
 function loadSave(){
 const d=DEFAULTS();
@@ -566,7 +609,7 @@ if(!raw)return d;
 const p=JSON.parse(raw);
 if(!p||typeof p!=='object')return d;
 const num=(x,f)=>Number.isFinite(+x)?Math.max(0,Math.floor(+x)):f;
-d.best=num(p.best,0);d.wallet=num(p.wallet,0);d.runs=num(p.runs,0);d.hints=!!p.hints;
+d.best=num(p.best,0);d.wallet=num(p.wallet,0);d.runs=num(p.runs,0);d.invites=num(p.invites,0);d.hints=!!p.hints;
 const oldMute=!!p.mute;
 d.music=p.music===undefined?!oldMute:!!p.music;
 d.sfx=p.sfx===undefined?!oldMute:!!p.sfx;
@@ -819,13 +862,10 @@ if(u)u.setAttribute('href',anyOn?'#i-sound':'#i-mute');
 b.setAttribute('aria-pressed',String(anyOn));
 b.setAttribute('aria-label',anyOn?'Выключить весь звук':'Включить звук');
 b.classList.toggle('muted',!anyOn);
-});
-$$('[data-music]').forEach(b=>{
-const u=b.querySelector('use');
-if(u)u.setAttribute('href',save.music?'#i-note':'#i-note-off');
-b.setAttribute('aria-pressed',String(save.music));
-b.setAttribute('aria-label',save.music?'Выключить музыку, звуки останутся':'Включить музыку');
-b.classList.toggle('muted',!save.music);
+b.classList.toggle('off',!anyOn);
+if(b.classList.contains('audio-row'))b.setAttribute('aria-checked',String(anyOn));
+const ms=b.querySelector('[data-master-state]');
+if(ms)ms.textContent=anyOn?'вкл':'выкл';
 });
 $$('[data-switch]').forEach(b=>{
 const on=b.dataset.switch==='music'?save.music:save.sfx;
@@ -858,7 +898,7 @@ let obstacles=[],tokens=[],decors=[],trail=[],parts=[],floaters=[],tweens=[];
 let nextRow=1e9,nextDecor=2,nextArch=26,safeIdx=2,trailAcc=0;
 let snowFar=[],snowNear=[],twinkles=[];
 let skyline=null,skylineH=0,vignette=null,grainPat=null,glowWarm=null,glowGold=null;
-let tGlobal=0,lastHudScore=-1,lastHudTokens=-1,cdShown='',goTimer=null,hintStep=0,adBusy=false;
+let tGlobal=0,lastHudScore=-1,lastHudTokens=-1,cdShown='',goTimer=null,hintStep=0,adBusy=false,inviteBusy=false;
 const keys=new Set();
 let holdL=false,holdR=false,touching=false,touchId=-1,touchX=0;
 function proj(x,z){
@@ -1911,11 +1951,12 @@ g.lineWidth=2.5;g.strokeStyle='rgba(74,44,30,.25)';g.stroke();
 g.fillStyle='rgba(74,44,30,.6)';g.font='700 19px Rubik, sans-serif';g.fillText(rows[i][0],bx+bw/2,1516);
 g.fillStyle='#4a2c1e';g.font='700 56px "Amatic SC", Rubik, sans-serif';g.fillText(rows[i][1],bx+bw/2,1570);
 }
-g.fillStyle='#1f4d3f';g.font='700 42px Rubik, sans-serif';g.fillText('Сможешь проехать дальше?',540,1652);
-let link=gameLink(),fs=24;
-g.fillStyle='#2b4a6f';g.font='500 '+fs+'px Rubik, sans-serif';
-while(g.measureText(link).width>900&&fs>14){fs-=2;g.font='500 '+fs+'px Rubik, sans-serif';}
-g.fillText(link,540,1702);
+const challenge='Сможешь проехать дальше?';
+let cfs=56;
+g.font='700 '+cfs+'px Rubik, sans-serif';
+while(g.measureText(challenge).width>940&&cfs>34){cfs-=2;g.font='700 '+cfs+'px Rubik, sans-serif';}
+g.fillStyle='rgba(233,180,76,.4)';g.fillText(challenge,543,1703);
+g.fillStyle='#1f4d3f';g.fillText(challenge,540,1700);
 let blob=null,url='';
 try{blob=await new Promise(r=>c.toBlob(r,'image/png'));}catch(e){}
 try{url=c.toDataURL('image/png');}catch(e){}
@@ -2004,34 +2045,30 @@ if(ok)toast('Открытка в редакторе истории — кноп�
 else if(cancelled)toast('Публикация отменена','i-flake');
 else toast('История недоступна на этом устройстве — отправьте результат другу','i-chat');
 }
-async function friendCard() {
-  if (shareBusy) return;
-  const text = shareText(), link = gameLink();
-  shareBusy = true;
-  setBusy(el.shareFriend, 'Открываем сообщения…');
-
-  let done = false, cancelled = false;
-  if (VK.bridge && VK.ready) {
-    try {
-      await VK.bridge.send('VKWebAppShare', { link: link });
-      done = true;
-    } catch (e) { if (isCancel(e)) cancelled = true; }
-  }
-
-  clearBusy(el.shareFriend);
-  shareBusy = false;
-  updateShareButtons();
-
-  if (done) { toast('Результат отправлен', 'i-chat'); return; }
-  if (cancelled) { toast('Отправка отменена', 'i-flake'); return; }
-
-  try {
-    if (shareCard.blob && typeof File === 'function' && navigator.canShare) {
-      const f = new File([shareCard.blob], 'gorka.png', { type: 'image/png' });
-      if (navigator.canShare({ files: [f] })) {
-        await navigator.share({ files: [f], text: text, title: 'Горка!' });
-        toast('Спасибо, что делишься!', 'i-share');
-        return;
+async function friendCard(){
+if(shareBusy)return;
+const text=shareText(),link=gameLink();
+shareBusy=true;
+setBusy(el.shareFriend,'Открываем сообщения…');
+let done=false,cancelled=false;
+if(VK.bridge&&VK.ready){
+try{
+await VK.bridge.send('VKWebAppShare',{link:link,text:text});
+done=true;
+}catch(e){if(isCancel(e))cancelled=true;}
+}
+clearBusy(el.shareFriend);
+shareBusy=false;
+updateShareButtons();
+if(done){toast('Результат отправлен','i-chat');return;}
+if(cancelled){toast('Отправка отменена','i-flake');return;}
+try{
+if(shareCard.blob&&typeof File==='function'&&navigator.canShare){
+const f=new File([shareCard.blob],'gorka.png',{type:'image/png'});
+if(navigator.canShare({files:[f]})){
+await navigator.share({files:[f],text:text,title:'Горка!'});
+toast('Спасибо, что делишься!','i-share');
+return;
 }
 }
 if(navigator.share){
@@ -2074,15 +2111,50 @@ toast(ok?'Текст со ссылкой скопирован':'Поделить
 async function copyShareText(){
 const ok=await copyText(shareText());
 AudioFX.click();
-toast(ok?'Текст со ссылкой скопирован':'Скопировать не удалось',ok?'i-copy':'i-flake');
+toast(ok?'Текст результата скопирован — отправляйте в любой мессенджер':'Скопировать не удалось',ok?'i-copy':'i-flake');
+}
+/* ============================== invites ============================== */
+async function inviteFriends(){
+if(inviteBusy)return;
+if(!VK.bridge||!VK.ready){
+toast('Приглашения доступны только внутри приложения VK','i-flake');
+return;
+}
+inviteBusy=true;
+setBusy(el.btnInvite,'Открываем список друзей…');
+let sent=false,cancelled=false,partial=0;
+try{
+const d=await VK.bridge.send('VKWebAppShowInviteBox',{
+requestKey:'gorka_invite_'+Date.now(),
+message:'Пойдём кататься с горки! Попробуй проехать дальше меня.'
+});
+sent=!!(d&&d.success);
+partial=d&&Array.isArray(d.notSentIds)?d.notSentIds.length:0;
+}catch(e){
+if(isCancel(e))cancelled=true;
+}
+clearBusy(el.btnInvite);
+inviteBusy=false;
+if(sent){
+save.invites++;persist();
+AudioFX.gift();VK.tap('light');
+const pos=proj(playerX,0);
+burst(pos.x,pos.y-40,14,['#e9b44c','#f2c76b','#fff6df','#7fa3c0'],150);
+toast(partial?('Приглашения отправлены, кроме '+partial+' '+plural(partial,'друга','друзей','друзей')):'Приглашения отправлены — ждём друзей на горке','i-invite');
+}else if(cancelled){
+toast('Приглашение отменено','i-flake');
+}else{
+toast('Список друзей недоступен — попробуйте позже','i-flake');
+}
 }
 /* ============================== UI & state ============================== */
-let wardrobeOpen=false;
+let wardrobeOpen=false,settingsOpen=false;
 function setState(s){
 state=s;
 document.body.dataset.state=s;
-el.menu.hidden=!(s==='menu'&&!wardrobeOpen);
+el.menu.hidden=!(s==='menu'&&!wardrobeOpen&&!settingsOpen);
 el.ward.hidden=!wardrobeOpen;
+el.settings.hidden=!settingsOpen;
 el.pause.hidden=s!=='paused';
 el.over.hidden=!(s==='gameover'&&!shareOpen);
 el.share.hidden=!shareOpen;
@@ -2091,7 +2163,7 @@ el.cdWrap.classList.remove('show','go');
 el.hint.classList.remove('show');
 if(goTimer){clearTimeout(goTimer);goTimer=null;}
 }
-const scr=s==='menu'?(wardrobeOpen?el.ward:el.menu):s==='paused'?el.pause:s==='gameover'?(shareOpen?el.share:el.over):null;
+const scr=s==='menu'?(settingsOpen?el.settings:wardrobeOpen?el.ward:el.menu):s==='paused'?el.pause:s==='gameover'?(shareOpen?el.share:el.over):null;
 if(scr){
 requestAnimationFrame(()=>{
 const f=scr.querySelector('[data-autofocus]:not([hidden]):not([disabled])')||scr.querySelector('button:not([hidden]):not([disabled])');
@@ -2161,7 +2233,7 @@ el.hudRecordVal.textContent=fmt(save.best);
 function startRun(){
 if(state==='playing')return;
 refreshDaily();
-wardrobeOpen=false;shareOpen=false;
+wardrobeOpen=false;shareOpen=false;settingsOpen=false;
 resetRun(false);
 phase='intro';introT=1.35;cdShown='';
 setState('playing');
@@ -2182,7 +2254,7 @@ phase='intro';introT=.9;cdShown='';
 setState('playing');
 }
 function toMenu(){
-wardrobeOpen=false;shareOpen=false;
+wardrobeOpen=false;shareOpen=false;settingsOpen=false;
 resetRun(true);
 phase='run';
 setState('menu');
@@ -2283,6 +2355,18 @@ save.streak={count:cnt,last:t};
 save.wallet+=reward;persist();
 renderMenu();AudioFX.gift();VK.tap('light');
 toast('Подарок дня: +'+reward+' '+plural(reward,'жетон','жетона','жетонов')+'!','i-gift');
+}
+/* ---------- settings ---------- */
+function openSettings(){
+settingsOpen=true;wardrobeOpen=false;
+updateAudioUI();
+setState('menu');
+requestAnimationFrame(()=>{try{$('#btnSettingsDone').focus({preventScroll:true});}catch(e){}});
+}
+function closeSettings(){
+settingsOpen=false;
+setState('menu');
+requestAnimationFrame(()=>{try{$('#btnSettings').focus({preventScroll:true});}catch(e){}});
 }
 /* ---------- wardrobe ---------- */
 const wardRefs={};
@@ -2407,7 +2491,7 @@ toast('Ролик недоступен — жетоны тоже подойду�
 }
 }
 function openWardrobe(){
-wardrobeOpen=true;
+wardrobeOpen=true;settingsOpen=false;
 updateWardrobe();
 setState('menu');
 requestAnimationFrame(()=>{try{el.ward.querySelector('#btnCloseWardrobe').focus({preventScroll:true});}catch(e){}});
@@ -2426,8 +2510,12 @@ if(land&&state==='playing'&&phase!=='crash')pauseGame(true);
 /* ============================== input ============================== */
 function on(elm,fn){elm.addEventListener('click',e=>{AudioFX.unlock();AudioFX.click();fn(e);});}
 on(el.btnStart,startRun);
+on($('#btnSettings'),openSettings);
+on($('#btnCloseSettings'),closeSettings);
+on($('#btnSettingsDone'),closeSettings);
 on($('#btnWardrobe'),openWardrobe);
 on($('#btnCloseWardrobe'),closeWardrobe);
+on(el.btnInvite,inviteFriends);
 on($('#btnCommunity'),openCommunity);
 on(el.btnResume,resumeGame);
 on($('#btnPauseRestart'),startRun);
@@ -2445,7 +2533,6 @@ on(el.btnDaily,claimDaily);
 on(el.btnStreak,claimStreak);
 on(el.btnPause,()=>pauseGame(false));
 $$('[data-sound]').forEach(b=>b.addEventListener('click',()=>{AudioFX.unlock();toggleMaster();}));
-$$('[data-music]').forEach(b=>b.addEventListener('click',()=>{AudioFX.unlock();toggleMusic();}));
 $$('[data-switch]').forEach(b=>b.addEventListener('click',()=>{
 AudioFX.unlock();
 if(b.dataset.switch==='music')toggleMusic();else toggleSfx();
@@ -2483,7 +2570,7 @@ document.addEventListener('keydown',e=>{
 if(state==='playing'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
 if(e.code==='Space'&&e.target===document.body)e.preventDefault();
 if(e.code==='Tab'){
-const trap=shareOpen?el.share:!el.ward.hidden?el.ward:!el.pause.hidden?el.pause:!el.over.hidden?el.over:null;
+const trap=settingsOpen?el.settings:shareOpen?el.share:!el.ward.hidden?el.ward:!el.pause.hidden?el.pause:!el.over.hidden?el.over:null;
 if(trap){
 const f=Array.from(trap.querySelectorAll('button')).filter(b=>!b.disabled&&!b.hidden&&b.offsetParent!==null);
 if(f.length){
@@ -2503,7 +2590,8 @@ else if(e.code==='KeyP'||e.code==='Escape')pauseGame(false);
 }else if(state==='paused'){
 if(e.code==='KeyP'||e.code==='Escape')resumeGame();
 }else if(state==='menu'){
-if(wardrobeOpen){if(e.code==='Escape')closeWardrobe();}
+if(settingsOpen){if(e.code==='Escape')closeSettings();}
+else if(wardrobeOpen){if(e.code==='Escape')closeWardrobe();}
 else if((e.code==='Enter'||e.code==='Space')&&e.target===document.body)startRun();
 }else if(state==='gameover'){
 if(shareOpen){if(e.code==='Escape')closeShare();}
@@ -2570,4 +2658,3 @@ if(window.__gorkaFail)window.__gorkaFail('Ошибка запуска: '+(err&&e
 </script>
 </body>
 </html>
-```
